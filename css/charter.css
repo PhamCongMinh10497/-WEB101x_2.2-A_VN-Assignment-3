@@ -1,0 +1,124 @@
+/* Tổng thể khung màu xanh đậm */
+body {
+    background-color: #333; /* Nền ngoài tối để nổi bật khung charter */
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.charter-container {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr; /* 3 cột */
+    grid-template-rows: auto auto; /* 2 hàng */
+    gap: 10px; /* Tạo đường viền xanh giữa các ô */
+    background-color: #0000FF; /* Màu xanh của khung phân cách */
+    padding: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Các ô nội dung */
+.box {
+    background-color: #f1f3f5; /* Màu xám nhạt như hình mẫu */
+    padding: 15px;
+}
+
+/* Định vị các ô theo layout mẫu */
+.goals { grid-column: 1 / 2; grid-row: 1 / 2; }
+.team  { grid-column: 2 / 3; grid-row: 1 / 2; }
+.timeline { grid-column: 3 / 4; grid-row: 1 / 3; } /* Cao cả 2 hàng */
+.scopes { grid-column: 1 / 2; grid-row: 2 / 3; }
+.primary { grid-column: 2 / 3; grid-row: 2 / 3; }
+
+/* Tiêu đề mục */
+.title-blue {
+    color: #2b5a9e;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* Style cho danh sách icon và nội dung */
+.item-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+.item-row i { color: #555; margin-top: 4px; }
+
+/* Style cho Timeline số */
+.time-circle {
+    background: #ccc;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* Sửa lỗi ảnh bị to trong các mục (nếu có dùng ảnh) */
+.box img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* RESPONSIVE CHO TABLET VÀ MOBILE  */
+
+/* 1. Màn hình Tablet (Max 992px) */
+@media screen and (max-width: 992px) {
+    .charter-container {
+        /* Chuyển từ bố cục 3 cột sang 2 cột */
+        grid-template-columns: 1fr 1fr; 
+        grid-template-rows: auto; 
+        max-width: 100%; 
+    }
+
+    /* Sắp xếp lại vị trí các ô theo Layout 2 cột */
+    .goals {
+        grid-column: 1 / 3; 
+    }
+    .team {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+    .primary {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+    }
+    .scopes {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+    }
+    .timeline {
+        grid-column: 2 / 3;
+        grid-row: 3 / 4; 
+    }
+}
+
+/* 2. Màn hình Mobile (Max 576px) */
+@media screen and (max-width: 576px) {
+    body {
+        padding: 10px; 
+    }
+
+    .charter-container {
+        /* Chuyển về 1 cột duy nhất  */
+        grid-template-columns: 1fr;
+        gap: 5px; 
+    }
+
+    /* vị trí grid-column/row để các ô tự động xếp chồng từ trên xuống */
+    .goals, .team, .timeline, .scopes, .primary {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    .title-blue {
+        font-size: 1.2rem;
+        padding-bottom: 3px;
+    }
+
+    .box {
+        padding: 10px;
+    }
+}

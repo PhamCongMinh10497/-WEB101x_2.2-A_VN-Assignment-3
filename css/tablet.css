@@ -1,0 +1,34 @@
+
+@media screen and (max-width: 992px) {
+    /* 1. Phần Navbar: Ẩn ảnh đại diện ở giữa  */
+    .navbar {
+        grid-template-columns: 1fr 1fr 1fr 1fr; /* Chia lại 4 cột đều nhau */
+        gap: 20px; 
+    }
+    .navbar__advanced {
+        display: none; /* Ẩn phần ảnh đại diện ở giữa navbar */
+    }
+
+    /* 2. Phần thông tin cá nhân */
+    .personal__about {
+        grid-template-columns: 1fr 1fr; /* Vẫn giữ 2 cột */
+        gap: 15px; 
+        padding: 0 20px; 
+    }
+
+    /* 3. Phần thông tin nghề nghiệp*/
+    .job__information {
+        grid-template-columns: 1fr 1fr; /* Chuyển từ 3 cột (auto-fit) sang cố định 2 cột */
+        margin: 20px 40px; 
+    }
+
+    /* 4. Phần Chứng chỉ & Dự án: */
+    .certificate__flex, .project__grid, .certificate__small__flex-3 {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    .certificate img, .project img {
+        max-width: 100%; 
+    }
+}
